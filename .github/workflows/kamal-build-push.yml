@@ -17,12 +17,19 @@ jobs:
       RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
       KAMAL_REGISTRY_PASSWORD: ${{ secrets.KAMAL_REGISTRY_PASSWORD }}
     steps:
+      - name: Clean stale submodule cache
+        shell: bash
+        run: |
+          if [ -d .git ]; then
+            git submodule deinit -f --all >/dev/null 2>&1 || true
+            rm -rf .git/modules
+          fi
       - name: Checkout code
         uses: actions/checkout@v7
         with:
           clean: true
           submodules: true
-          fetch-depth: 2
+          fetch-depth: 1
       - name: Set up Docker Buildx for cache
         uses: docker/setup-buildx-action@v4
       - name: Expose GitHub Runtime for cache
