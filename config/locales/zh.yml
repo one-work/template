@@ -1,0 +1,7 @@
+zh:
+  site_name: One Work 一站式办公
+  copyright: One Work
+  helpers:
+    submit:
+      bench/facilitating:
+        create: 创建订单

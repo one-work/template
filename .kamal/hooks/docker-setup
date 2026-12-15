@@ -1,0 +1,4 @@
+#!/bin/sh
+
+echo "Docker set up on $KAMAL_HOSTS..."
+exit 0
