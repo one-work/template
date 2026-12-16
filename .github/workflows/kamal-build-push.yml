@@ -20,7 +20,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
-          repository: git@git.one.work:one-work/template.git
+          repository: git.one.work:one-work/template.git
           ssh-key: ${{ secrets.PRIVATE_KEY }}
           ssh-known-hosts: git.one.work
           clean: true
