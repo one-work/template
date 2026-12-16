@@ -41,7 +41,12 @@ jobs:
           bundler-cache: true
       - name: Mark workspace as safe for Git
         run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          if [ -n "${HOME:-}" ]; then
+            git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          elif [ "$(id -u)" -eq 0 ]; then
+            export HOME=/root
+            git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          fi
           if [ "$(id -u)" -eq 0 ]; then
             git config --system --add safe.directory "$GITHUB_WORKSPACE"
           elif sudo -n true 2>/dev/null; then
