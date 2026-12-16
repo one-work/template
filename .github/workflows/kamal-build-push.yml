@@ -40,8 +40,12 @@ jobs:
           self-hosted: true
           bundler-cache: true
       - name: Mark workspace as safe for Git
-        env:
-          HOME: ${{ runner.temp }}
-        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          if [ "$(id -u)" -eq 0 ]; then
+            git config --system --add safe.directory "$GITHUB_WORKSPACE"
+          elif sudo -n true 2>/dev/null; then
+            sudo git config --system --add safe.directory "$GITHUB_WORKSPACE"
+          fi
       - name: Build and push image
         run: bundle exec bin/kamal build push
