@@ -20,6 +20,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
+          repository: git@git.one.work:one-work/template.git
           clean: true
           submodules: true
           fetch-depth: 1
