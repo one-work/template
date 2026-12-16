@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: one-work/template
-          github-server-url: git.one.work
+          github-server-url: https://git.one.work
           ssh-key: ${{ secrets.PRIVATE_KEY }}
           ssh-known-hosts: git.one.work
           clean: true
