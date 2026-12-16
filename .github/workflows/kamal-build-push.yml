@@ -22,6 +22,7 @@ jobs:
         with:
           repository: git@git.one.work:one-work/template.git
           ssh-key: ${{ secrets.PRIVATE_KEY }}
+          ssh-known-hosts: git.one.work
           clean: true
           submodules: true
           fetch-depth: 1
