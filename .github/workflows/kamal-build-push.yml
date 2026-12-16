@@ -23,10 +23,12 @@ jobs:
           repository: one-work/template
           github-server-url: https://git.one.work
           ssh-key: ${{ secrets.PRIVATE_KEY }}
-          ssh-known-hosts: git.one.work ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOfrLvgnGrQ1iQTDecx8vicZ1PqcmQIpZVgQ7e0oF96G
+          ssh-known-hosts: git.one.work ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOfrLvgnGrQ1iQTDecx8vicZ1PqcmQIpZVgC5qEw3h8Q8kM
           clean: true
           submodules: true
           fetch-depth: 1
+      - name: Reset Docker Buildx builder
+        run: docker buildx rm -f kamal-local-docker-container 2>/dev/null || true
       - name: Set up Docker Buildx for cache
         uses: docker/setup-buildx-action@v4
         with:
