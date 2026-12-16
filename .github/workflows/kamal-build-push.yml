@@ -1,0 +1,39 @@
+name: Kamal build & push
+on: push
+permissions:
+  contents: read
+
+concurrency:
+  group: kamal-build-push-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-push:
+    runs-on: self-hosted
+    env:
+      RAILS_ENV: production
+      HOST: one.work
+      ASSET_HOST: assets.one.work
+      RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
+      KAMAL_REGISTRY_PASSWORD: ${{ secrets.KAMAL_REGISTRY_PASSWORD }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          clean: true
+          submodules: true
+          fetch-depth: 1
+      - name: Set up Docker Buildx for cache
+        uses: docker/setup-buildx-action@v4
+        with:
+          driver-opts: image=ccr.ccs.tencentyun.com/kamal/buildkit:buildx-stable-1
+      - name: Expose GitHub Runtime for cache
+        uses: crazy-max/ghaction-github-runtime@v4
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 4.1.0-preview2
+          self-hosted: true
+          bundler-cache: true
+      - name: Build and push image
+        run: bundle exec bin/kamal build push

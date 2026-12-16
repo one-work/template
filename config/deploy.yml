@@ -1,0 +1,65 @@
+service: work
+image: one-work/work
+deploy_timeout: 100
+servers:
+  web:
+    hosts:
+      - one.work
+    options:
+      network-alias: one-work
+  job:
+    hosts:
+      - one.work
+    cmd: bin/jobs
+boot:
+  parallel_roles: true
+
+registry:
+  server: ccr.ccs.tencentyun.com
+  username: '100000539171'
+  password: <%= ENV.fetch('KAMAL_REGISTRY_PASSWORD') %>
+
+volumes:
+  - ~/app/acme:/rails/acme
+  - ~/app/storage:/rails/storage
+  - ~/app/tmp/storage:/rails/tmp/storage
+  - ~/.ssh:/root/.ssh
+
+env:
+  clear:
+    RAILS_ENV: production
+    RAILS_MAX_THREADS: 6
+    HOST: one.work
+    ASSET_HOST: assets.one.work
+    TZ: Asia/Shanghai
+  secret:
+    - RAILS_MASTER_KEY
+
+builder:
+  dockerfile: deploy/Dockerfile
+  arch: x86_64
+  context: .
+  cache:
+    type: gha
+    options: mode=max,scope=work
+
+proxy:
+  hosts:
+    - one.work
+    - '*.one.work'
+    - '*.admin.one.work'
+    - '*.mp.one.work'
+    - '*.org.one.work'
+  ssl:
+    certificate_path: /certs/one.work.pem
+    private_key_path: /certs/one.work.key
+  app_port: 3000
+  response_timeout: 100
+  forward_headers: true
+  healthcheck:
+    interval: 5
+    timeout: 150
+  run:
+    registry: ccr.ccs.tencentyun.com
+    repository: kamal/kamal-proxy
+    version: v0.9.2

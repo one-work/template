@@ -1,0 +1,99 @@
+[submodule "engine/rails_crm"]
+  path = engine/rails_crm
+  url = ../rails_crm.git
+[submodule "engine/rails_cms"]
+  path = engine/rails_cms
+  url = ../rails_cms.git
+[submodule "engine/rails_org"]
+  path = engine/rails_org
+  url = ../rails_org.git
+[submodule "engine/rails_data"]
+  path = engine/rails_data
+  url = ../rails_data.git
+[submodule "engine/rails_ship"]
+  path = engine/rails_ship
+  url = ../rails_ship.git
+[submodule "engine/rails_sync"]
+  path = engine/rails_sync
+  url = ../rails_sync.git
+[submodule "engine/rails_audit"]
+  path = engine/rails_audit
+  url = ../rails_audit.git
+[submodule "engine/rails_bench"]
+  path = engine/rails_bench
+  url = ../rails_bench.git
+[submodule "engine/rails_email"]
+  path = engine/rails_email
+  url = ../rails_email.git
+[submodule "engine/rails_event"]
+  path = engine/rails_event
+  url = ../rails_event.git
+[submodule "engine/rails_trade"]
+  path = engine/rails_trade
+  url = ../rails_trade.git
+[submodule "engine/rails_attend"]
+  path = engine/rails_attend
+  url = ../rails_attend.git
+[submodule "engine/rails_detail"]
+  path = engine/rails_detail
+  url = ../rails_detail.git
+[submodule "engine/rails_douyin"]
+  path = engine/rails_douyin
+  url = ../rails_douyin.git
+[submodule "engine/rails_growth"]
+  path = engine/rails_growth
+  url = ../rails_growth.git
+[submodule "engine/rails_notice"]
+  path = engine/rails_notice
+  url = ../rails_notice.git
+[submodule "engine/rails_wechat"]
+  path = engine/rails_wechat
+  url = ../rails_wechat.git
+[submodule "engine/rails_factory"]
+  path = engine/rails_factory
+  url = ../rails_factory.git
+[submodule "engine/rails_finance"]
+  path = engine/rails_finance
+  url = ../rails_finance.git
+[submodule "engine/rails_space"]
+  path = engine/rails_space
+  url = ../rails_space.git
+[submodule "engine/rails_interact"]
+  path = engine/rails_interact
+  url = ../rails_interact.git
+[submodule "engine/rails_markdown"]
+  path = engine/rails_markdown
+  url = ../rails_markdown.git
+[submodule "engine/rails_alipay"]
+  path = engine/rails_alipay
+  url = ../rails_alipay.git
+[submodule "engine/rails_deploy"]
+  path = engine/rails_deploy
+  url = ../rails_deploy.git
+[submodule "engine/rails_one_ai"]
+  path = engine/rails_one_ai
+  url = ../rails_one_ai.git
+[submodule "engine/rails_print"]
+  path = engine/rails_print
+  url = ../rails_print.git
+[submodule "engine/rails_auth"]
+  path = engine/rails_auth
+  url = ../rails_auth.git
+[submodule "engine/rails_com"]
+  path = engine/rails_com
+  url = ../rails_com.git
+[submodule "engine/rails_ui"]
+  path = engine/rails_ui
+  url = ../rails_ui.git
+[submodule "engine/default_form"]
+  path = engine/default_form
+  url = ../default_form.git
+[submodule "engine/default_where"]
+  path = engine/default_where
+  url = ../default_where.git
+[submodule "engine/upyun_rails"]
+  path = engine/upyun_rails
+  url = ../upyun_rails.git
+[submodule "engine/rails-active_search"]
+  path = engine/rails-active_search
+  url = ../rails-active_search.git
