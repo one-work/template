@@ -23,7 +23,7 @@ jobs:
           repository: one-work/template
           github-server-url: https://git.one.work
           ssh-key: ${{ secrets.PRIVATE_KEY }}
-          ssh-known-hosts: git.one.work ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOfrLvgnGrQ1iQTDecx8vicZ1PqcmQIpZVgC5qEw3h8Q8kM
+          ssh-known-hosts: git.one.work ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOfrLvgnGrQ1iQTDecx8vicZ1PqcmQIpZVgQ7e0oF96G
           clean: true
           submodules: true
           fetch-depth: 1
