@@ -34,10 +34,6 @@ jobs:
           self-hosted: true
       - name: Install gems into runner-local path
         run: bundle install --jobs 4
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          package-manager-cache: false # Disable automatic npm caching if not required
       - name: Mark workspace as safe for Git
         run: |
           if [ -n "${HOME:-}" ]; then
