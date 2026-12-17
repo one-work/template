@@ -27,7 +27,7 @@ jobs:
           ssh-key: ${{ secrets.PRIVATE_KEY }}
           ssh-known-hosts: git.one.work ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOfrLvgnGrQ1iQTDecx8vicZ1PqcmQIpZVgQ7e0oF96G
           clean: true
-          submodules: true
+          submodules: recursive
           fetch-depth: 1
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
