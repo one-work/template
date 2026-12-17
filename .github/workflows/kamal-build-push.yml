@@ -42,7 +42,8 @@ jobs:
         with:
           ruby-version: 4.1.0-preview2
           self-hosted: true
-          bundler-cache: true
+      - name: Install gems into runner-local path
+        run: bundle install --jobs 4
       - name: Mark workspace as safe for Git
         run: |
           if [ -n "${HOME:-}" ]; then
