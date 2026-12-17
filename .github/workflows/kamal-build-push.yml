@@ -40,6 +40,8 @@ jobs:
         with:
           node-version: 26.15.0
           package-manager-cache: false # Disable automatic npm caching if not required
+      - name: Install Node dependencies
+        run: npm ci
       - name: Mark workspace as safe for Git
         run: |
           if [ -n "${HOME:-}" ]; then
