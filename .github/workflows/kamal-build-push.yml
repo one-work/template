@@ -57,4 +57,4 @@ jobs:
             sudo git config --system --add safe.directory "$GITHUB_WORKSPACE"
           fi
       - name: Build and push image
-        run: bundle exec bin/kamal build push
+        run: bundle exec bin/kamal build push -v
