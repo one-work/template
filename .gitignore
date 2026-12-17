@@ -13,7 +13,6 @@ tmp/**/*
 .irb_history
 public/fonts
 public/assets
-public/svgs
 public/challenge
 storage
 node_modules
@@ -47,5 +46,3 @@ app/views/*
 !app/views/panel
 !app/views/trade
 !app/views/waiting
-
-work.design

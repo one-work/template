@@ -4,15 +4,12 @@
 .idea
 .git
 
-work.design
 node_modules
-engine/rails_design/node_modules
+engine/rails_ui/node_modules
 
 # Ignore all environment files (except templates).
 /.env*
 !/.env*.erb
-
-public/svgs
 
 # Ignore all logfiles and tempfiles.
 /log/*
