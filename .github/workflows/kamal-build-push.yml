@@ -10,7 +10,9 @@ concurrency:
 jobs:
   build-push:
     runs-on: self-hosted
+    timeout-minutes: 30
     env:
+      BUILDKIT_PROGRESS: plain
       RAILS_ENV: production
       HOST: one.work
       ASSET_HOST: assets.one.work

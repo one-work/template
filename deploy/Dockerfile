@@ -12,10 +12,10 @@ RUN apt install -y --no-install-recommends build-essential sqlite3 libyaml-dev l
 # 安装 Ruby 依赖
 COPY Gemfile Gemfile.lock ./
 COPY vendor/package engine
-#RUN bundle config mirror.https://rubygems.org https://mirrors.ustc.edu.cn/rubygems/
+RUN bundle config set --local mirror.https://rubygems.org https://mirrors.ustc.edu.cn/rubygems/
 RUN bundle config set --local path ${BUNDLE_PATH}
 RUN bundle config set --local without development
-RUN bundle install && rm -rf ~/.bundle/ ${BUNDLE_PATH}/ruby/*/cache ${BUNDLE_PATH}/ruby/*/bundler/gems/*/.git
+RUN bundle install --jobs 4 --retry 3 && rm -rf ~/.bundle/ ${BUNDLE_PATH}/ruby/*/cache ${BUNDLE_PATH}/ruby/*/bundler/gems/*/.git
 
 COPY . .
 
