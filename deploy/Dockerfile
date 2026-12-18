@@ -5,7 +5,6 @@ WORKDIR /rails
 ENV RAILS_ENV='production' BUNDLE_PATH='/usr/local/bundle'
 
 FROM base AS build
-#RUN sed -i 's#https\?://dl-cdn.alpinelinux.org/alpine#https://mirrors.ustc.edu.cn/alpine#g' /etc/apk/repositories
 RUN apt update
 RUN apt install -y --no-install-recommends build-essential sqlite3 libyaml-dev libffi-dev git
 
@@ -20,7 +19,6 @@ RUN bundle install --jobs 4 --retry 3 && rm -rf ~/.bundle/ ${BUNDLE_PATH}/ruby/*
 COPY . .
 
 FROM base
-#RUN sed -i 's#https\?://dl-cdn.alpinelinux.org/alpine#https://mirrors.ustc.edu.cn/alpine#g' /etc/apk/repositories
 RUN apt update
 RUN apt install -y --no-install-recommends curl libgit2-1.5 libpoppler-glib8 libvips42 tzdata libpq-dev sqlite3 git openssh-client
 RUN git config --global protocol.file.allow always
