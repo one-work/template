@@ -25,6 +25,7 @@ RUN git config --global protocol.file.allow always
 RUN git config --global init.defaultBranch main
 RUN mkdir -p /home/user
 RUN mkdir -p /workspace && chmod 777 /workspace
+RUN chsh -s /usr/bin/fish
 
 COPY --from=build /usr/local/bundle /usr/local/bundle
 
