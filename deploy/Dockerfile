@@ -20,7 +20,7 @@ COPY . .
 
 FROM base
 RUN apt update
-RUN apt install -y --no-install-recommends curl libgit2-1.5 libpoppler-glib8 libvips42 tzdata libpq-dev sqlite3 git openssh-client
+RUN apt install -y --no-install-recommends curl libpoppler-glib8 libvips42 tzdata sqlite3 git openssh-client fish
 RUN git config --global protocol.file.allow always
 RUN git config --global init.defaultBranch main
 RUN mkdir -p /home/user
