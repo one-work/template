@@ -26,6 +26,7 @@ RUN apt install -y --no-install-recommends curl libgit2-1.5 libpoppler-glib8 lib
 RUN git config --global protocol.file.allow always
 RUN git config --global init.defaultBranch main
 RUN mkdir -p /home/user
+RUN mkdir -p /workspace && chmod 777 /workspace
 
 COPY --from=build /usr/local/bundle /usr/local/bundle
 COPY --from=build /rails /rails
