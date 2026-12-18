@@ -29,7 +29,13 @@ RUN mkdir -p /home/user
 RUN mkdir -p /workspace && chmod 777 /workspace
 
 COPY --from=build /usr/local/bundle /usr/local/bundle
+
+COPY --from=node:22-bookworm-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:22-bookworm-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+
 COPY --from=build /rails /rails
+
 RUN bundle config set --global path ${BUNDLE_PATH}
 RUN bundle config set --global without development
 COPY --from=ccr.ccs.tencentyun.com/ags-image/envd:v0.5.14 --chmod=755 /usr/bin/envd /usr/bin/envd
