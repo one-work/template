@@ -27,14 +27,15 @@ RUN mkdir -p /home/user
 RUN mkdir -p /workspace && chmod 777 /workspace
 RUN chsh -s /usr/bin/fish
 
+COPY deploy/.config/opencode /root/.config/opencode
+
 COPY --from=build /usr/local/bundle /usr/local/bundle
+COPY --from=build /rails /rails
 
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/bin/node /usr/local/bin/node
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 RUN npm i -g @opencode/cli@latest
-
-COPY --from=build /rails /rails
 
 RUN bundle config set --global path ${BUNDLE_PATH}
 RUN bundle config set --global without development
