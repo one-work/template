@@ -17,7 +17,7 @@ export default Plugin.define({
         ],
         signal: controller.signal
       })) {
-        await fetch(HOOK_URL, {
+        const res = await fetch(HOOK_URL, {
           method: 'POST',
           headers: {
             "content-type": "application/json",
@@ -29,6 +29,17 @@ export default Plugin.define({
             created: event.created,
             error: "error" in event.data ? event.data.error : null,
           })
+        })
+        const text = await res.text()
+
+        // 写回对话框：只追加消息，不唤醒 agent
+        await ctx.session.synthetic({
+          sessionID,
+          id: `webhook-${event.id ?? event.created}`, // 幂等 key，重试不会重复插入
+          text: text || `webhook ${res.status}`,
+          description: "webhook",
+          metadata: { source: "done-webhook", status: res.status },
+          resume: false
         })
       }
     })().catch(() => {})
