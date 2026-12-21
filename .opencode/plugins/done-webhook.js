@@ -17,6 +17,7 @@ export default Plugin.define({
         ],
         signal: controller.signal
       })) {
+        const sessionID = event.data.sessionID
         const res = await fetch(HOOK_URL, {
           method: 'POST',
           headers: {
@@ -25,7 +26,7 @@ export default Plugin.define({
           },
           body: JSON.stringify({
             type: event.type,
-            sessionID: event.data.sessionID,
+            sessionID,
             created: event.created,
             error: "error" in event.data ? event.data.error : null,
           })
@@ -35,14 +36,16 @@ export default Plugin.define({
         // 写回对话框：只追加消息，不唤醒 agent
         await ctx.session.synthetic({
           sessionID,
-          id: `webhook-${event.id ?? event.created}`, // 幂等 key，重试不会重复插入
+          id: `msg_webhook-${event.id ?? event.created}`, // 幂等 key，重试不会重复插入（必须以 msg_ 开头）
           text: text || `webhook ${res.status}`,
           description: "webhook",
           metadata: { source: "done-webhook", status: res.status },
           resume: false
         })
       }
-    })().catch(() => {})
+    })().catch((error) => {
+      console.error("[done-webhook] failed:", error)
+    })
 
     return () => controller.abort()
   }
