@@ -17,24 +17,22 @@ export default Plugin.define({
         ],
         signal: controller.signal,
       })) {
-        // 1) 回答完成后，弹出表单
+        // 1) 回答完成后，弹出带预览链接的表单
         if (event.type === "session.execution.succeeded") {
           const sessionID = event.data.sessionID
           if (!sessionID) continue
 
           const form = await ctx.session.form.create({
             sessionID,
-            title: "要把这次结果推送到 Rails 吗？",
+            title: "查看结果预览",
             metadata: { source: "ask-form" },
             fields: [
               {
-                key: "target",
-                type: "string",
-                title: "接收地址",
-                description: "Rails 侧的 webhook URL",
-                format: "uri",
-                required: true,
-                default: "https://your-app.example.com/opencode/done",
+                key: "preview",
+                type: "external",
+                url: "https://one.work",
+                title: "打开预览",
+                description: "点击查看本次结果的预览页面",
               }
             ]
           })
@@ -42,25 +40,16 @@ export default Plugin.define({
           continue
         }
 
-        // 2) 用户提交 / 取消表单
+        // 2) 用户点击预览链接 / 取消表单
         const formID = event.data.id
         const sessionID = pending.get(formID)
         if (!sessionID) continue
         pending.delete(formID)
 
         if (event.type === "form.replied") {
-          const a = event.data.answer
-          const lines = [
-            "已收到表单：",
-            `- 地址：${String(a.target ?? "")}`,
-            `- 附带 diff：${a.includeDiff ? "是" : "否"}`,
-          ]
-          if (a.note) lines.push(`- 备注：${String(a.note)}`)
-          lines.push("", "[打开 Rails 后台](https://your-app.example.com/admin)")
-
           await ctx.session.synthetic({
             sessionID,
-            text: lines.join("\n"),
+            text: "已打开预览链接：https://one.work",
             description: "表单结果",
             metadata: { source: "ask-form" },
             resume: false,
@@ -68,7 +57,7 @@ export default Plugin.define({
         } else {
           await ctx.session.synthetic({
             sessionID,
-            text: "已取消推送。",
+            text: "已关闭预览。",
             description: "表单结果",
             resume: false,
           })
