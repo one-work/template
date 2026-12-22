@@ -1,52 +1,65 @@
-import { Plugin } from '@opencode/plugin'
+import { Plugin } from "@opencode/plugin"
 
-const HOOK_URL = 'https://one.work/opencode/done'
-const SECRET = "your-shared-secret"
-
+// 仅在显式配置 OPENCODE_DONE_WEBHOOK_URL 时启用，避免请求不存在的端点产生 404 噪音。
+// OPENCODE_DONE_WEBHOOK_SECRET 用于 x-webhook-secret 请求头（可选）。
 export default Plugin.define({
-  id: 'done-webhook',
+  id: "done-webhook",
   setup(ctx) {
+    const url = (process.env.OPENCODE_DONE_WEBHOOK_URL ?? "").trim()
+    if (!url) return
+
+    const secret = (process.env.OPENCODE_DONE_WEBHOOK_SECRET ?? "").trim()
     const controller = new AbortController()
 
     void (async () => {
       for await (const event of ctx.event.subscribe({
         types: [
-          'session.execution.succeeded',
-          'session.execution.failed',
-          'session.execution.interrupted'
+          "session.execution.succeeded",
+          "session.execution.failed",
+          "session.execution.interrupted",
         ],
-        signal: controller.signal
+        signal: controller.signal,
       })) {
-        const sessionID = event.data.sessionID
-        const res = await fetch(HOOK_URL, {
-          method: 'POST',
-          headers: {
-            "content-type": "application/json",
-            "x-webhook-secret": SECRET,
-          },
-          body: JSON.stringify({
-            type: event.type,
-            sessionID,
-            created: event.created,
-            error: "error" in event.data ? event.data.error : null,
-          })
-        })
-        const text = await res.text()
+        try {
+          const sessionID = event.data.sessionID
+          const headers = { "content-type": "application/json" }
+          if (secret) headers["x-webhook-secret"] = secret
 
-        // 写回对话框：只追加消息，不唤醒 agent
-        await ctx.session.synthetic({
-          sessionID,
-          id: `msg_webhook-${event.id ?? event.created}`, // 幂等 key，重试不会重复插入（必须以 msg_ 开头）
-          text: text || `webhook ${res.status}`,
-          description: "webhook",
-          metadata: { source: "done-webhook", status: res.status },
-          resume: false
-        })
+          const res = await fetch(url, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+              type: event.type,
+              sessionID,
+              created: event.created,
+              error: "error" in event.data ? event.data.error : null,
+            }),
+            signal: controller.signal,
+          })
+          const text = await res.text()
+
+          if (!res.ok) {
+            console.error(`[done-webhook] ${res.status} ${text}`.trim())
+            continue
+          }
+          if (!text.trim()) continue
+
+          // 写回对话框：只追加消息，不唤醒 agent
+          await ctx.session.synthetic({
+            sessionID,
+            id: `msg_webhook-${event.id ?? event.created}`, // 幂等 key（必须以 msg_ 开头）
+            text,
+            description: "webhook",
+            metadata: { source: "done-webhook", status: res.status },
+            resume: false,
+          })
+        } catch (error) {
+          if (controller.signal.aborted) return
+          console.error("[done-webhook] failed:", error)
+        }
       }
-    })().catch((error) => {
-      console.error("[done-webhook] failed:", error)
-    })
+    })()
 
     return () => controller.abort()
-  }
+  },
 })

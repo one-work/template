@@ -13,8 +13,7 @@ activate_control_app 'tcp://127.0.0.1:9293', { auth_token: '123456' }
 after_booted do
   #Rails.event.subscribe(EventRequestSubscriber.new) { |event| event[:name].start_with?('controller.') }
   #Rails.event.subscribe(EventSqlSubscriber.new) { |event| ['active_record.sql'].include?(event[:name]) }
-  Rails.event.debug_mode = true
-  Rails.event.subscribe(EventSqlSubscriber.new) { |event| ['active_record.sql'].include?(event[:name]) }
+  #Rails.event.debug_mode = true
 end
 
 before_restart do
