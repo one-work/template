@@ -232,13 +232,13 @@ async function handleSuccess(ctx, event) {
   const health = await waitForHealthy(url, restart.restarted ? HEALTH_TIMEOUT_MS : 1500)
 
   const eventKey = event.id ?? event.created
+  const label = restart.restarted ? `预览已就绪：${url}` : `预览地址：${url}`
   await ctx.session.synthetic({
     sessionID,
     id: `msg_preview-${eventKey}`,
-    text: restart.restarted
-      ? `预览已就绪：${url}`
-      : `预览地址：${url}`,
-    description: health.ok ? "应用预览" : "预览地址",
+    text: label,
+    // description 会显示在时间线的 notice 行里，把完整地址带上方便直接复制
+    description: label,
     metadata: {
       source: "auto-preview",
       url,
@@ -248,20 +248,6 @@ async function handleSuccess(ctx, event) {
     },
     resume: false,
   })
-
-  // 如果用户注册了 OpenCode Mobile 推送，则同时把预览地址推到手机
-  if (typeof ctx.experimental?.push?.send === "function") {
-    try {
-      await ctx.experimental.push.send({
-        id: `preview-${eventKey}`,
-        sessionID,
-        title: "预览已就绪",
-        body: url,
-      })
-    } catch (error) {
-      console.error("[auto-preview] push failed:", error)
-    }
-  }
 }
 
 export default Plugin.define({

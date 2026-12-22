@@ -1,0 +1,7 @@
+#:schema ../../../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "preview-toast"
+name = "Preview Toast"
+version = "0.1.0"
+contract = "1.22"
+description = "Show the local preview URL as an in-app toast in OpenCode Web/Desktop when the agent finishes a reply"
+entry = "init.js"
