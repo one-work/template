@@ -257,10 +257,10 @@ export default Plugin.define({
     // 串行处理，避免连续事件同时触发重启和消息乱序
     let queue = Promise.resolve()
 
-    void (async () => {
+    (async () => {
       for await (const event of ctx.event.subscribe({
         types: ["session.execution.succeeded"],
-        signal: controller.signal,
+        signal: controller.signal
       })) {
         queue = queue
           .then(() => handleSuccess(ctx, event))

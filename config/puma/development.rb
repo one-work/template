@@ -1,7 +1,7 @@
 dir = ENV['PWD']
 
 port 3000
-threads 1, 1
+threads 1, 2
 environment 'development'
 directory dir
 

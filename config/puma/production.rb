@@ -17,9 +17,6 @@ end
 
 before_worker_boot do
   ActiveRecord::Base.establish_connection if defined?(ActiveRecord)
-
-  Rails.event.subscribe(EventRequestSubscriber.new) { |event| event[:name].start_with?('controller.') }
-  Rails.event.subscribe(EventSqlSubscriber.new) { |event| ['active_record.sql'].include?(event[:name]) }
 end
 
 before_restart do
