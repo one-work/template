@@ -51,12 +51,7 @@ Rails.application.configure do
   config.active_storage.resolve_model_to_route = :rails_storage_proxy
   config.active_storage.variant_processor = :vips
 
-  #config.action_controller.asset_host = '7u2gfi.com1.z0.glb.clouddn.com'
-
   config.action_cable.disable_request_forgery_protection = true
-  config.action_cable.allowed_request_origins = [
-    'https://work.test'
-  ]
   config.hosts += [
     '.work.test',
     '.admin.work.test',

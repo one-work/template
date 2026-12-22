@@ -1,9 +1,8 @@
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from '@opencode/plugin'
+import { createConsumer } from '@rails/actioncable'
 
-// 仅在显式配置 OPENCODE_DONE_WEBHOOK_URL 时启用，避免请求不存在的端点产生 404 噪音。
-// OPENCODE_DONE_WEBHOOK_SECRET 用于 x-webhook-secret 请求头（可选）。
 export default Plugin.define({
-  id: "done-webhook",
+  id: 'done-webhook',
   setup(ctx) {
     const url = (process.env.OPENCODE_DONE_WEBHOOK_URL ?? "").trim()
     if (!url) return
@@ -11,12 +10,12 @@ export default Plugin.define({
     const secret = (process.env.OPENCODE_DONE_WEBHOOK_SECRET ?? "").trim()
     const controller = new AbortController()
 
-    void (async () => {
+    (async () => {
       for await (const event of ctx.event.subscribe({
         types: [
-          "session.execution.succeeded",
-          "session.execution.failed",
-          "session.execution.interrupted",
+          'session.execution.succeeded',
+          'session.execution.failed',
+          'session.execution.interrupted'
         ],
         signal: controller.signal,
       })) {
@@ -34,7 +33,7 @@ export default Plugin.define({
               created: event.created,
               error: "error" in event.data ? event.data.error : null,
             }),
-            signal: controller.signal,
+            signal: controller.signal
           })
           const text = await res.text()
 
