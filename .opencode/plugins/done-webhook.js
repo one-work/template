@@ -4,11 +4,13 @@ import { createConsumer } from '@rails/actioncable'
 export default Plugin.define({
   id: 'done-webhook',
   setup(ctx) {
-    const url = (process.env.OPENCODE_DONE_WEBHOOK_URL ?? "").trim()
+    const url = (process.env.OPENCODE_DONE_WEBHOOK_URL ?? "http://127.0.0.1:9293/phased-restart?token=123456").trim()
     if (!url) return
 
     const secret = (process.env.OPENCODE_DONE_WEBHOOK_SECRET ?? "").trim()
     const controller = new AbortController()
+    const Toast = ctx.GetService('Toast')
+    const consumer = createConsumer("wss://work.test/cable")
 
     (async () => {
       for await (const event of ctx.event.subscribe({
@@ -43,14 +45,19 @@ export default Plugin.define({
           }
           if (!text.trim()) continue
 
-          // 写回对话框：只追加消息，不唤醒 agent
-          await ctx.session.synthetic({
-            sessionID,
-            id: `msg_webhook-${event.id ?? event.created}`, // 幂等 key（必须以 msg_ 开头）
-            text,
-            description: "webhook",
-            metadata: { source: "done-webhook", status: res.status },
-            resume: false,
+          consumer.subscriptions.create({ channel: 'Com::LogChannel', room: 'room' }, {
+            received(data) {
+              Toast.Show({
+                title,
+                description: data.url,
+                variant: "success",
+                duration: 12,
+                actions: [
+                  { label: "打开预览", openUrl: data.url, variant: "primary" },
+                  { label: "关闭", variant: "secondary", run: () => {} }
+                ]
+              })
+            }
           })
         } catch (error) {
           if (controller.signal.aborted) return
@@ -60,5 +67,5 @@ export default Plugin.define({
     })()
 
     return () => controller.abort()
-  },
+  }
 })
