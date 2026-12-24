@@ -42,7 +42,6 @@ export default Plugin.define({
             console.error(`[done-webhook] ${res.status} ${text}`.trim())
             continue
           }
-          if (!text.trim()) continue
 
           await ctx.session.synthetic({
             sessionID,
