@@ -60,7 +60,7 @@ export default Plugin.define({
 
           consumer.subscriptions.create({ channel: 'Com::PingChannel' }, {
             received(data) {
-              rpc.events.emit('completed', { sessionID })
+              rpc.events.emit('completed', { sessionID: sessionID, url: data.url })
             }
           })
         } catch (error) {

@@ -9,14 +9,14 @@ module.exports = plugin.defineWindow((ctx) => {
     if (!data?.sessionID) return
 
     Toast.Show({
-      title: '已生成报告',
-      description: '报告已生成，可以打开 Rails 后台查看。',
+      title: '预览服务重启成功',
+      description: '点击链接预览最新改动',
       variant: 'success',
-      duration: 12,
+      duration: 30,
       actions: [
         {
-          label: '打开 Rails 后台',
-          openUrl: 'https://one.work',
+          label: '打开预览链接',
+          openUrl: data.url
         },
       ],
     })
