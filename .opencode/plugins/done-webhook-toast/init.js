@@ -4,9 +4,10 @@ module.exports = plugin.defineWindow((ctx) => {
   const Server = ctx.GetService('Server')
   const Toast = ctx.GetService('Toast')
 
-  Server.OnEvent('rpc.done.webhook.completed').Connect((event) => {
-    const data = event.data?.sessionID ? event.data : event.data?.data
-    if (!data?.sessionID) return
+  Server.OnEvent('rpc.done.webhook.completed').Connect(event => {
+    const data = event.data
+    console.debug('==========')
+    console.debug(data)
 
     Toast.Show({
       title: '预览服务重启成功',
@@ -17,8 +18,8 @@ module.exports = plugin.defineWindow((ctx) => {
         {
           label: '打开预览链接',
           openUrl: data.url
-        },
-      ],
+        }
+      ]
     })
   })
 })

@@ -5,8 +5,6 @@ export default Plugin.define({
   id: 'done-webhook',
   async setup(ctx) {
     const url = (process.env.OPENCODE_DONE_WEBHOOK_URL ?? "http://127.0.0.1:9293/phased-restart?token=123456").trim()
-    if (!url) return
-
     const rpc = await ctx.rpc.register({
       id: 'done.webhook',
       methods: {},
@@ -15,17 +13,26 @@ export default Plugin.define({
           schema: {
             type: 'object',
             properties: {
-              sessionID: { type: 'string' },
+              sessionId: { type: 'string' },
+              url: { type: 'string' }
             },
-            required: ['sessionID'],
-          },
-        },
-      },
+            required: ['sessionId', 'url']
+          }
+        }
+      }
     }, {})
 
     const secret = (process.env.OPENCODE_DONE_WEBHOOK_SECRET ?? "").trim()
     const controller = new AbortController()
+
     const consumer = createConsumer('wss://work.test/cable')
+    const subscription = consumer.subscriptions.create({ channel: 'Com::PingChannel' }, {
+      received(data) {
+        console.debug('---------')
+        console.debug(data)
+        rpc.events.emit('completed', { sessionId: data.sessionId, url: data.url })
+      }
+    })
 
     void (async () => {
       for await (const event of ctx.event.subscribe({
@@ -34,10 +41,15 @@ export default Plugin.define({
           'session.execution.failed',
           'session.execution.interrupted'
         ],
-        signal: controller.signal,
+        signal: controller.signal
       })) {
+        const sessionID = event.data.sessionID
+        subscription.perform('ping', {
+          message: 'hello',
+          time: Date.now()
+        })
+
         try {
-          const sessionID = event.data.sessionID
           const headers = { "content-type": "application/json" }
           if (secret) headers["x-webhook-secret"] = secret
 
@@ -57,12 +69,6 @@ export default Plugin.define({
           if (!res.ok) {
             console.error(`[done-webhook] ${res.status} ${text}`.trim())
           }
-
-          consumer.subscriptions.create({ channel: 'Com::PingChannel' }, {
-            received(data) {
-              rpc.events.emit('completed', { sessionID: sessionID, url: data.url })
-            }
-          })
         } catch (error) {
           if (controller.signal.aborted) return
           console.error("[done-webhook] failed:", error)
