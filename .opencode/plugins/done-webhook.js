@@ -3,9 +3,25 @@ import { createConsumer } from '../lib/actioncable.esm'
 
 export default Plugin.define({
   id: 'done-webhook',
-  setup(ctx) {
+  async setup(ctx) {
     const url = (process.env.OPENCODE_DONE_WEBHOOK_URL ?? "http://127.0.0.1:9293/phased-restart?token=123456").trim()
     if (!url) return
+
+    const rpc = await ctx.rpc.register({
+      id: 'done.webhook',
+      methods: {},
+      events: {
+        completed: {
+          schema: {
+            type: 'object',
+            properties: {
+              sessionID: { type: 'string' },
+            },
+            required: ['sessionID'],
+          },
+        },
+      },
+    }, {})
 
     const secret = (process.env.OPENCODE_DONE_WEBHOOK_SECRET ?? "").trim()
     const controller = new AbortController()
@@ -40,14 +56,8 @@ export default Plugin.define({
 
           if (!res.ok) {
             console.error(`[done-webhook] ${res.status} ${text}`.trim())
-            continue
           }
-
-          await ctx.session.synthetic({
-            sessionID,
-            text: "已生成报告，[点此打开 Rails 后台](https://one.work)",
-            resume: false
-          })
+          await rpc.events.emit('completed', { sessionID })
 
           consumer.subscriptions.create({ channel: 'Com::LogChannel', room: 'room' }, {
             received(data) {

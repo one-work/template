@@ -1,0 +1,6 @@
+id = "done-webhook-toast"
+name = "Done Webhook Toast"
+version = "0.1.0"
+contract = "1.0"
+description = "Show a toast after done-webhook completes"
+entry = "init.js"
