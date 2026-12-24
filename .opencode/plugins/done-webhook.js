@@ -9,9 +9,9 @@ export default Plugin.define({
 
     const secret = (process.env.OPENCODE_DONE_WEBHOOK_SECRET ?? "").trim()
     const controller = new AbortController()
-    const consumer = createConsumer("wss://work.test/cable")
+    const consumer = createConsumer('wss://work.test/cable')
 
-    (async () => {
+    void (async () => {
       for await (const event of ctx.event.subscribe({
         types: [
           'session.execution.succeeded',
@@ -40,6 +40,7 @@ export default Plugin.define({
 
           if (!res.ok) {
             console.error(`[done-webhook] ${res.status} ${text}`.trim())
+            continue
           }
           if (!text.trim()) continue
 
