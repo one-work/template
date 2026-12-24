@@ -57,10 +57,10 @@ export default Plugin.define({
           if (!res.ok) {
             console.error(`[done-webhook] ${res.status} ${text}`.trim())
           }
-          await rpc.events.emit('completed', { sessionID })
 
-          consumer.subscriptions.create({ channel: 'Com::LogChannel', room: 'room' }, {
+          consumer.subscriptions.create({ channel: 'Com::PingChannel' }, {
             received(data) {
+              rpc.events.emit('completed', { sessionID })
             }
           })
         } catch (error) {
