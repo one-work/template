@@ -1,5 +1,5 @@
 import { Plugin } from '@opencode/plugin'
-import { createConsumer } from '@rails/actioncable'
+import { createConsumer } from '../lib/actioncable.esm'
 
 export default Plugin.define({
   id: 'done-webhook',
