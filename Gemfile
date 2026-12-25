@@ -12,6 +12,7 @@ gem 'rails_deploy', path: 'engine/rails_deploy', require: false
 # Utils
 gem 'bcrypt'
 gem 'image_processing'
+gem 'ruby-vips'
 gem 'mini_magick'
 gem 'rqrcode'
 gem 'rexml'

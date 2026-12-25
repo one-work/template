@@ -6,7 +6,7 @@ ENV RAILS_ENV='production' BUNDLE_PATH='/usr/local/bundle'
 
 FROM base AS build
 RUN apt update
-RUN apt install -y --no-install-recommends build-essential sqlite3 libvips-dev libyaml-dev libffi-dev git
+RUN apt install -y --no-install-recommends build-essential sqlite3 libvips-dev libyaml-dev libffi-dev
 
 # 安装 Ruby 依赖
 COPY Gemfile Gemfile.lock ./
