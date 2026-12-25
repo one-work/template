@@ -6,7 +6,7 @@ ENV RAILS_ENV='production' BUNDLE_PATH='/usr/local/bundle'
 
 FROM base AS build
 RUN apt update
-RUN apt install -y --no-install-recommends build-essential sqlite3 libyaml-dev libffi-dev git
+RUN apt install -y --no-install-recommends build-essential sqlite3 libvips-dev libyaml-dev libffi-dev git
 
 # 安装 Ruby 依赖
 COPY Gemfile Gemfile.lock ./
@@ -20,7 +20,7 @@ COPY . .
 
 FROM base
 RUN apt update
-RUN apt install -y --no-install-recommends curl libpoppler-glib8 libvips-dev tzdata sqlite3 git openssh-client fish
+RUN apt install -y --no-install-recommends curl libpoppler-glib8 tzdata sqlite3 git openssh-client fish
 RUN git config --global protocol.file.allow always
 RUN git config --global init.defaultBranch main
 RUN mkdir -p /home/user
