@@ -24,7 +24,7 @@ export default Plugin.define({
 
     const secret = (process.env.OPENCODE_DONE_WEBHOOK_SECRET ?? "").trim()
     const controller = new AbortController()
-    const socketUrl = process.env.AGENT_RUNTIME_SANDBOX_ID ?? `wss://3000-${process.env.AGENT_RUNTIME_SANDBOX_ID}.ap-guangzhou.tencentags.com/cable`
+    const socketUrl = process.env.AGENT_RUNTIME_SANDBOX_ID ? `wss://3000-${process.env.AGENT_RUNTIME_SANDBOX_ID}.ap-guangzhou.tencentags.com/cable` : 'wss://work.test/cable'
 
     const consumer = createConsumer(socketUrl)
     const subscription = consumer.subscriptions.create({ channel: 'Com::PingChannel' }, {
