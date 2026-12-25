@@ -1,6 +1,6 @@
 id = "done-webhook-toast"
-name = "Done Webhook Toast"
+name = "预览准备好的提示"
 version = "0.1.0"
 contract = "1.0"
-description = "Show a toast after done-webhook completes"
+description = "更新代码之后可预览会弹出提示窗"
 entry = "init.js"
