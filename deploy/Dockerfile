@@ -30,6 +30,7 @@ COPY deploy/.config/opencode /root/.config/opencode
 
 COPY --from=build /usr/local/bundle /usr/local/bundle
 COPY --from=build /workspace /workspace
+RUN chmod 777 /workspace
 
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/bin/node /usr/local/bin/node
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/lib/node_modules /usr/local/lib/node_modules
