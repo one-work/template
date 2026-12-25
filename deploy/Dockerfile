@@ -1,7 +1,7 @@
 FROM ccr.ccs.tencentyun.com/kamal/ruby:4.1-rc-bookworm AS base
 
 # Rails App 所在位置
-WORKDIR /workspace
+WORKDIR /rails
 ENV RAILS_ENV='production' BUNDLE_PATH='/usr/local/bundle'
 
 FROM base AS build
@@ -29,8 +29,8 @@ RUN chsh -s /usr/bin/fish
 COPY deploy/.config/opencode /root/.config/opencode
 
 COPY --from=build /usr/local/bundle /usr/local/bundle
-COPY --from=build /workspace /workspace
-RUN chmod 777 /workspace
+COPY --from=build /rails /rails
+RUN mkdir -p /workspace && chmod 777 /workspace
 
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/bin/node /usr/local/bin/node
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/lib/node_modules /usr/local/lib/node_modules
