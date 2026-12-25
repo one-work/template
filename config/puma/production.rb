@@ -9,7 +9,7 @@ directory dir
 bind "unix://#{File.expand_path('tmp/sockets/puma.sock', dir)}"
 pidfile "#{File.expand_path('tmp/pids/puma.pid', dir)}"
 state_path "#{File.expand_path('tmp/sockets/puma.state', dir)}"
-activate_control_app 'tcp://0.0.0.0:9293', { no_token: true }
+activate_control_app 'tcp://0.0.0.0:9293', { auth_token: '123456' }
 
 before_fork do
   ActiveRecord::Base.connection_pool.disconnect!
