@@ -1,7 +1,7 @@
 FROM ccr.ccs.tencentyun.com/kamal/ruby:4.1-rc-bookworm AS base
 
 # Rails App 所在位置
-WORKDIR /rails
+WORKDIR /workspace
 ENV RAILS_ENV='production' BUNDLE_PATH='/usr/local/bundle'
 
 FROM base AS build
@@ -24,13 +24,12 @@ RUN apt install -y --no-install-recommends curl libpoppler-glib8 libvips tzdata 
 RUN git config --global protocol.file.allow always
 RUN git config --global init.defaultBranch main
 RUN mkdir -p /home/user
-RUN mkdir -p /workspace && chmod 777 /workspace
 RUN chsh -s /usr/bin/fish
 
 COPY deploy/.config/opencode /root/.config/opencode
 
 COPY --from=build /usr/local/bundle /usr/local/bundle
-COPY --from=build /rails /rails
+COPY --from=build /workspace /workspace
 
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/bin/node /usr/local/bin/node
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/lib/node_modules /usr/local/lib/node_modules
