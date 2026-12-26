@@ -30,7 +30,7 @@ export default Plugin.define({
     const subscription = consumer.subscriptions.create({ channel: 'Com::PingChannel' }, {
       received(data) {
         console.debug(data)
-        console.debug(rpc.events)
+        console.debug(JSON.stringify(rpc.events))
         rpc.events.emit('completed', { sessionId: data.sessionId, url: data.url })
       }
     })
