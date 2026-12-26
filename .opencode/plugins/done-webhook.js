@@ -29,7 +29,6 @@ export default Plugin.define({
     const consumer = createConsumer(socketUrl)
     const subscription = consumer.subscriptions.create({ channel: 'Com::PingChannel' }, {
       received(data) {
-        console.debug('---------')
         console.debug(data)
         rpc.events.emit('completed', { sessionId: data.sessionId, url: data.url })
       }
