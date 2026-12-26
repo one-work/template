@@ -35,6 +35,7 @@ RUN mkdir -p /workspace && chmod 777 /workspace
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/bin/node /usr/local/bin/node
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+RUN npm config set registry https://mirrors.cloud.tencent.com/npm/
 RUN npm i -g @opencode/cli@latest
 
 RUN bundle config set --global path ${BUNDLE_PATH}
