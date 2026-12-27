@@ -1,4 +1,4 @@
-FROM ccr.ccs.tencentyun.com/kamal/ruby:4.1-rc-bookworm AS base
+FROM ccr.ccs.tencentyun.com/kamal/ruby:4.1-bookworm AS base
 
 # Rails App 所在位置
 WORKDIR /rails
