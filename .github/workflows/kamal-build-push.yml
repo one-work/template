@@ -32,7 +32,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 4.1.0-preview2
+          ruby-version: 4.1.0
           self-hosted: true
       - name: Install gems into runner-local path
         run: bundle install --jobs 4
