@@ -26,25 +26,22 @@ RUN git config --global init.defaultBranch main
 RUN mkdir -p /home/user
 RUN chsh -s /usr/bin/fish
 
-COPY deploy/.config/opencode /root/.config/opencode
-
-COPY --from=build /usr/local/bundle /usr/local/bundle
-COPY --from=build /rails /rails
-RUN mkdir -p /workspace && chmod 777 /workspace
-
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/bin/node /usr/local/bin/node
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 RUN npm config set registry https://mirrors.cloud.tencent.com/npm/
-RUN npm i -g @opencode/cli@latest
+RUN npm i -g @opencode/cli@2.6.7
 
+COPY --from=build /usr/local/bundle /usr/local/bundle
+COPY --from=build /rails /rails
+COPY --from=ccr.ccs.tencentyun.com/ags-image/envd:v0.5.14 --chmod=755 /usr/bin/envd /usr/bin/envd
+COPY deploy/.config/opencode /root/.config/opencode
+
+RUN mkdir -p /workspace && chmod 777 /workspace
 RUN bundle config set --global path ${BUNDLE_PATH}
 RUN bundle config set --global without development
-COPY --from=ccr.ccs.tencentyun.com/ags-image/envd:v0.5.14 --chmod=755 /usr/bin/envd /usr/bin/envd
-
 RUN chmod +x deploy/entrypoint_rails.sh
 
 EXPOSE 3000
-ENTRYPOINT []
 
 CMD ["deploy/entrypoint_rails.sh"]
