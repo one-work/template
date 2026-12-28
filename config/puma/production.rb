@@ -18,11 +18,8 @@ end
 
 after_booted do
   Thread.new do
-    uri = URI("https://one.work/e2b/instances/#{ENV['INSTANCE']}/up")
-    res = Net::HTTP.start(uri.host, uri.port) do |http|
-      http.post(uri.to_s)
-    end
-    warn "startup ping: #{res.code}"
+    res = HTTPX.post "https://one.work/e2b/instances/#{ENV['INSTANCE']}/up"
+    warn "startup ping: #{res.status}"
   rescue => e
     warn "startup ping failed: #{e.message}"
   end
