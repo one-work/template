@@ -15,6 +15,18 @@ before_fork do
   ActiveRecord::Base.connection_pool.disconnect!
 end
 
+after_booted do
+  Thread.new do
+    uri = URI("https://one.work/e2b/instances/#{ENV['INSTANCE']}/up")
+    res = Net::HTTP.start(uri.host, uri.port, open_timeout: 3, read_timeout: 5) do |http|
+      http.post(uri.request_uri)
+    end
+    warn "startup ping: #{res.code}"
+  rescue => e
+    warn "startup ping failed: #{e.message}"
+  end
+end
+
 before_worker_boot do
   ActiveRecord::Base.establish_connection if defined?(ActiveRecord)
 end
