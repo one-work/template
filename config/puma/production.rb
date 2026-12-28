@@ -18,8 +18,9 @@ end
 
 after_booted do
   Thread.new do
-    res = HTTPX.post "https://one.work/e2b/instances/#{ENV['INSTANCE']}/up"
-    warn "startup ping: #{res.status}"
+    url = "https://one.work/e2b/instances/#{ENV['INSTANCE']}/up"
+    res = HTTPX.post url
+    warn "startup ping ok: #{res.status}/#{url}"
   rescue => e
     warn "startup ping failed: #{e.message}"
   end
