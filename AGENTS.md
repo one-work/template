@@ -1,5 +1,5 @@
 本项目是基于 Rails Engine 的单体模块化架构，依赖的 engine 位于 engine 目录下；
-engine 里提供了大多数通用功能，开发时不要修改 engine 下的代码，而是采用 override 的方式在主项目下开发；
+engine 里提供了大多数通用功能，开发时不要直接修改 engine 下的代码，而是采用在主项目下 override 的方式进行拓展和开发；
 技术栈是原教旨 rails 技术栈，采用纯 css 库和基于 stimulus/turbo 的前端；
 
 ## 模型(Model)
