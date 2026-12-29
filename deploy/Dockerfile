@@ -40,6 +40,8 @@ COPY deploy/.config/opencode /root/.config/opencode
 RUN mkdir -p /workspace && chmod 777 /workspace
 RUN bundle config set --global path ${BUNDLE_PATH}
 RUN bundle config set --global without development
+RUN git config --global user.email 'bot@one.work'
+RUN git config --global user.name 'Bot'
 RUN chmod +x deploy/entrypoint_rails.sh
 
 EXPOSE 3000
