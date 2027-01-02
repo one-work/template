@@ -5,8 +5,8 @@ WORKDIR /rails
 ENV BUNDLE_PATH='/usr/local/bundle'
 
 FROM base AS build
-RUN apt update
-RUN apt install -y --no-install-recommends libpq-dev libvips-dev libyaml-dev libffi-dev
+RUN apt update && \
+    apt install -y --no-install-recommends libpq-dev libvips-dev libyaml-dev libffi-dev
 
 # 安装 Ruby 依赖
 COPY Gemfile Gemfile.lock ./
