@@ -13,7 +13,7 @@
     "rails_ui": "file:engine/rails_ui"
   },
   "devDependencies": {
-    "esbuild": "^0.27.0",
+    "esbuild": "^0.28.1",
     "run-pty": "^5.0.0"
   },
   "scripts": {
