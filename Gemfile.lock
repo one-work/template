@@ -1,6 +1,6 @@
 GIT
-  remote: https://gitee.com/yicanzhiji/rails.git
-  revision: 9ccef82eeaf70aef62963cee2cc372d1398ebd44
+  remote: git@git.one.work:one-work/rails.git
+  revision: d5e5a12542136933b53277de8a2c8cd5e576ee0e
   specs:
     actioncable (8.2.0.alpha)
       actionpack (= 8.2.0.alpha)
@@ -684,7 +684,7 @@ DEPENDENCIES
   default_where!
   image_processing
   jbuilder
-  kamal (= 2.12.0)
+  kamal
   listen
   mini_magick
   net-ssh-gateway

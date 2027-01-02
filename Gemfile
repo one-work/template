@@ -1,12 +1,12 @@
 source 'https://rubygems.org'
-git_source(:gitee) { |repo| "https://gitee.com/#{repo}.git" }
+git_source(:one) { |repo| "git@git.one.work:#{repo}.git" }
 
 # 核心依赖
-gem 'rails', gitee: 'yicanzhiji/rails'  # 仅仅同步 rails/rails 官方最新代码，用于国内加速
+gem 'rails', one: 'one-work/rails'  # 仅仅同步 rails/rails 官方最新代码，用于国内加速
 gem 'pg'
 gem 'puma'
 gem 'jbuilder'
-gem 'kamal', '2.12.0', require: false
+gem 'kamal', require: false
 gem 'rails_deploy', path: 'engine/rails_deploy', require: false
 
 # Utils
