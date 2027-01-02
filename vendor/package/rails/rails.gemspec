@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-version = '8.2.0.alpha'
+version = '8.1.0'
 
 Gem::Specification.new do |s|
   s.platform    = Gem::Platform::RUBY
