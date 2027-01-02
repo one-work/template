@@ -2,11 +2,15 @@ FROM ccr.ccs.tencentyun.com/kamal/ruby:4.1-bookworm AS base
 
 # Rails App 所在位置
 WORKDIR /rails
-ENV BUNDLE_PATH='/usr/local/bundle'
 
 FROM base AS build
 RUN apt update && \
-    apt install -y --no-install-recommends libpq-dev libvips-dev libyaml-dev libffi-dev
+    apt install -y --no-install-recommends libjemalloc2 libpq-dev libvips-dev libyaml-dev libffi-dev && \
+    ln -s /usr/lib/$(uname -m)-linux-gnu/libjemalloc.so.2 /usr/local/lib/libjemalloc.so && \
+    rm -rf /var/lib/apt/lists /var/cache/apt/archives
+
+ENV BUNDLE_PATH='/usr/local/bundle' \
+    LD_PRELOAD='/usr/local/lib/libjemalloc.so'
 
 # 安装 Ruby 依赖
 COPY Gemfile Gemfile.lock ./
