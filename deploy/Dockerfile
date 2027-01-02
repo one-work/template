@@ -25,8 +25,10 @@ RUN git config --global init.defaultBranch main
 RUN mkdir -p /home/user
 RUN chsh -s /usr/bin/fish
 
+# 安装 js 依赖
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/bin/node /usr/local/bin/node
 COPY --from=ccr.ccs.tencentyun.com/kamal/node:bookworm /usr/local/lib/node_modules /usr/local/lib/node_modules
+COPY package.json package-lock.json ./
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 RUN npm config set registry https://mirrors.cloud.tencent.com/npm/
 RUN npm i -g @opencode/cli@2.6.7
