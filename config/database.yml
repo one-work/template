@@ -11,12 +11,10 @@ development:
   primary:
     <<: *default
     database: work_development
-    gssencmode: disable
   queue:
     <<: *default
     database: work_queue_development
     migrations_paths: db/queue_migrate
-    gssencmode: disable
   cache:
     <<: *default
     database: work_cache_development
