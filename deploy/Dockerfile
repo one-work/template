@@ -13,6 +13,7 @@ COPY Gemfile Gemfile.lock ./
 COPY vendor/package engine
 RUN bundle config set --local mirror.https://rubygems.org https://mirrors.ustc.edu.cn/rubygems/
 RUN bundle config set --local path ${BUNDLE_PATH}
+RUN bundle config set --local frozen true
 RUN bundle install --jobs 4 --retry 3
 RUN rm -rf ~/.bundle/ ${BUNDLE_PATH}/ruby/*/cache ${BUNDLE_PATH}/ruby/*/bundler/gems/*/.git
 
