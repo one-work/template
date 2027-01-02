@@ -3,7 +3,7 @@ engine 里提供了大多数通用功能，开发时不要直接修改 engine �
 技术栈是原教旨 rails 技术栈，采用纯 css 库和基于 stimulus/turbo 的前端；
 
 ## 模型(Model)
-* 模型先定义 attribute，后通过 bin/rails g rails_com:migrations 生成迁移
+* 先在对应 Model 中定义 attribute，后通过 bin/rails g rails_com:migrations 生成迁移
 
 ## Controller
 * Controller override 在 controller_prepends 目录下定义同路径文件；
