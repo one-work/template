@@ -97,3 +97,6 @@
 [submodule "engine/rails-active_search"]
 	path = engine/rails-active_search
 	url = ../rails-active_search.git
+[submodule "engine/rails"]
+	path = engine/rails
+	url = ../rails.git
