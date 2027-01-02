@@ -8,12 +8,12 @@
     "@fullcalendar/resource-daygrid": "^5.8.0",
     "@fullcalendar/resource-timegrid": "^5.8.0",
     "@fullcalendar/timegrid": "^5.8.0",
-    "@opencode/plugin": "^2.6.6",
+    "@opencode/plugin": "^2.7.0",
     "@rails/actioncable": "^8.1.401",
     "rails_ui": "file:engine/rails_ui"
   },
   "devDependencies": {
-    "esbuild": "^0.28.1",
+    "esbuild": "^0.28.2",
     "run-pty": "^5.0.0",
     "sass": "^2.3.0"
   },
